@@ -31,7 +31,7 @@ async function fetchSkin(username) {
     await applyModel(isSlim, isLegacy);
     await changeTexture(skinUrl);
   } catch (err) {
-    alert("An error occurred while fetching skin!");
+    showToast(err.message || "An error occurred while fetching skin!");
     console.error(err);
   } finally {
     hideLoader();
@@ -48,9 +48,9 @@ function isLegacySkin(skinUrl) {
   });
 }
 
-const SLIM_MODEL = "./MCCharacter_slim.glb";
-const REGULAR_MODEL = "./MCCharacter_regular.glb";
-const LEGACY_MODEL = "./MCCharacter_regular_legacy.glb";
+const SLIM_MODEL = "./assets/MCCharacter_slim.glb";
+const REGULAR_MODEL = "./assets/MCCharacter_regular.glb";
+const LEGACY_MODEL = "./assets/MCCharacter_regular_legacy.glb";
 
 function applyModel(isSlim, isLegacy) {
   const viewer = document.getElementById("viewer");
@@ -98,6 +98,25 @@ async function changeTexture(textureUrl) {
   const texture = character.material.map;
   texture.minFilter = 1003; // THREE.NearestFilter
   texture.magFilter = 1003; // THREE.NearestFilter
+}
+
+function showToast(message, duration = 4000) {
+  const container = document.getElementById("toastContainer");
+
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.textContent = message;
+
+  container.appendChild(toast);
+
+  requestAnimationFrame(() => toast.classList.add("show"));
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+    toast.addEventListener("transitionend", () => toast.remove(), {
+      once: true,
+    });
+  }, duration);
 }
 
 function showLoader() {

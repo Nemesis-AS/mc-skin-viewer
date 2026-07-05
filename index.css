@@ -13,12 +13,23 @@ form {
     display: flex;
     flex-direction: column;
     width: clamp(175px, 40vw, 300px);
-    padding: 1rem 0.5rem;
+    padding: 1.25rem 1rem;
     gap: 0.75rem;
-    background-color: rgba(0, 0, 0, 0.15);
+    background: linear-gradient(
+        135deg,
+        rgba(90, 110, 140, 0.55),
+        rgba(60, 75, 100, 0.4)
+    );
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(180, 200, 220, 0.35);
+    border-radius: 1.25rem;
+    box-shadow:
+        0 8px 32px rgba(0, 10, 20, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
     position: absolute;
-    top: 0;
-    left: 0;
+    top: 1rem;
+    left: 1rem;
     z-index: 10;
 
     label {
@@ -26,25 +37,97 @@ form {
         flex-direction: column;
         gap: 0.25rem;
 
+        span {
+            color: #fff;
+            font-weight: 600;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+        }
+
         input {
-            border: 1px solid black;
-            padding: 0.25rem 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 0.5rem;
+            padding: 0.4rem 0.6rem;
+            background: rgba(255, 255, 255, 0.85);
+            color: #111;
         }
     }
 
     button[type="submit"] {
-        border-radius: 0.5rem;
+        border-radius: 0.75rem;
         border: none;
-        background-color: #00aa00;
+        background-color: rgba(0, 170, 0, 0.85);
+        backdrop-filter: blur(4px);
         font-size: 1.4rem;
         color: white;
         cursor: pointer;
+        padding: 0.4rem 0;
     }
 }
 
 model-viewer {
     width: 100%;
     height: 100%;
+}
+
+#toastContainer {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    width: min(90vw, 360px);
+
+    .toast {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0.75rem 1rem;
+        border-radius: 0.75rem;
+        background: linear-gradient(
+            135deg,
+            rgba(200, 20, 30, 0.65),
+            rgba(120, 10, 20, 0.55)
+        );
+        backdrop-filter: blur(16px) saturate(180%);
+        -webkit-backdrop-filter: blur(16px) saturate(180%);
+        border: 1px solid rgba(255, 90, 90, 0.5);
+        box-shadow:
+            0 8px 32px rgba(0, 0, 0, 0.35),
+            inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        color: #fff;
+        font-size: 0.9rem;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+        text-align: center;
+        opacity: 0;
+        transform: translateY(-0.5rem);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+
+        &.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 600px) {
+        top: auto;
+        bottom: 1rem;
+        right: 0;
+        left: 0;
+        align-items: stretch;
+        width: 100%;
+        padding: 0 1rem;
+        box-sizing: border-box;
+
+        .toast {
+            transform: translateY(0.5rem);
+
+            &.show {
+                transform: translateY(0);
+            }
+        }
+    }
 }
 
 #loaderOverlay {
