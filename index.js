@@ -24,13 +24,56 @@ async function fetchSkin(username) {
     if (!skinUrl) {
       throw new Error("No skin found!");
     }
-    changeTexture(skinUrl);
+
+    const isSlim = json.textures.slim;
+    const isLegacy = !isSlim && (await isLegacySkin(skinUrl));
+
+    await applyModel(isSlim, isLegacy);
+    await changeTexture(skinUrl);
   } catch (err) {
     alert("An error occurred while fetching skin!");
     console.error(err);
   } finally {
     hideLoader();
   }
+}
+
+function isLegacySkin(skinUrl) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img.naturalWidth === img.naturalHeight * 2);
+    img.onerror = () => reject(new Error("Failed to load skin texture!"));
+    img.src = skinUrl;
+  });
+}
+
+const SLIM_MODEL = "./MCCharacter_slim.glb";
+const REGULAR_MODEL = "./MCCharacter_regular.glb";
+const LEGACY_MODEL = "./MCCharacter_regular_legacy.glb";
+
+function applyModel(isSlim, isLegacy) {
+  const viewer = document.getElementById("viewer");
+  const desiredSrc = isSlim
+    ? SLIM_MODEL
+    : isLegacy
+      ? LEGACY_MODEL
+      : REGULAR_MODEL;
+
+  const resolvedDesired = new URL(desiredSrc, document.baseURI).href;
+  if (viewer.src === resolvedDesired) {
+    return Promise.resolve();
+  }
+
+  return new Promise((resolve, reject) => {
+    viewer.addEventListener("load", resolve, { once: true });
+    viewer.addEventListener(
+      "error",
+      () => reject(new Error("Failed to load character model!")),
+      { once: true },
+    );
+    viewer.src = desiredSrc;
+  });
 }
 
 async function changeTexture(textureUrl) {

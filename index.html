@@ -1,38 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Minecraft Skin Viewer</title>
 
-    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+    <script
+      type="module"
+      src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"
+    ></script>
 
     <link rel="stylesheet" href="./index.css" />
     <script src="./index.js" defer></script>
-</head>
+  </head>
 
-<body>
-    <model-viewer id="viewer" alt="Minecraft Character" src="./MCCharacter_slim.glb" shadow-intensity="1"
-        camera-controls touch-action="pan-y" camera-orbit="45deg 60deg 10m">
-        <form id="usernameForm">
-            <label>
-                <span>Enter username:</span>
-                <input type="text" name="username" id="usernameInput" autocomplete="off" required />
-            </label>
-            <button type="submit">Submit</button>
-        </form>
+  <body>
+    <model-viewer
+      id="viewer"
+      alt="Minecraft Character"
+      src="./MCCharacter_slim.glb"
+      shadow-intensity="1"
+      camera-controls
+      touch-action="pan-y"
+      camera-orbit="45deg 60deg 10m"
+    >
+      <form id="usernameForm">
+        <label>
+          <span>Enter username:</span>
+          <input
+            type="text"
+            name="username"
+            id="usernameInput"
+            autocomplete="off"
+            required
+          />
+        </label>
+        <button type="submit">Submit</button>
+      </form>
 
-        <div id="loaderOverlay" class="hidden">
-            <div class="loader">
-                <div id="square1" class="square"></div>
-                <div id="square2" class="square"></div>
-                <div id="square3" class="square"></div>
-                <div id="square4" class="square"></div>
-            </div>
-            <h3>Loading...</h3>
+      <div id="loaderOverlay" class="hidden">
+        <div class="loader">
+          <div id="square1" class="square"></div>
+          <div id="square2" class="square"></div>
+          <div id="square3" class="square"></div>
+          <div id="square4" class="square"></div>
         </div>
+        <h3>Loading...</h3>
+      </div>
     </model-viewer>
-</body>
-
+  </body>
 </html>
