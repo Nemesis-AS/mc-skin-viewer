@@ -62,20 +62,27 @@ function applyModel(isSlim, isLegacy) {
     : isLegacy
       ? LEGACY_MODEL
       : REGULAR_MODEL;
-
+      
   const resolvedDesired = new URL(desiredSrc, document.baseURI).href;
-  if (viewer.src === resolvedDesired) {
+  const resolvedCurrent = viewer.src
+    ? new URL(viewer.src, document.baseURI).href
+    : null;
+
+  if (resolvedCurrent === resolvedDesired && viewer.loaded) {
     return Promise.resolve();
   }
 
   return new Promise((resolve, reject) => {
-    viewer.addEventListener("load", resolve, { once: true });
+    viewer.addEventListener("load", () => resolve(), { once: true });
     viewer.addEventListener(
       "error",
       () => reject(new Error("Failed to load character model!")),
       { once: true },
     );
-    viewer.src = desiredSrc;
+
+    if (resolvedCurrent !== resolvedDesired) {
+      viewer.src = desiredSrc;
+    }
   });
 }
 
