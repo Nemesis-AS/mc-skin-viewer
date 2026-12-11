@@ -19,13 +19,14 @@ async function fetchSkin(username) {
     }
 
     const json = await res.json();
-    const skinProp = json.properties.filter(prop => prop.name === "textures");
+    const textureProp = json.properties.filter(prop => prop.name === "textures");
 
-    if (skinProp.length === 0) {
+    if (textureProp.length === 0) {
       throw new Error("No skin found!");
     }
 
-    const skinUrl = skinProp[0].value;
+    const textureData = JSON.parse(atob(textureProp[0].value));
+    const skinUrl = textureData.textures.SKIN.url;
 
     const isSlim = json.isSlim;
     const isLegacy = !isSlim && (await isLegacySkin(skinUrl));
