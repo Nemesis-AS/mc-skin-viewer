@@ -12,7 +12,7 @@ async function fetchSkin(username) {
   try {
     showLoader();
     const res = await fetch(
-      "https://api.ashcon.app/mojang/v2/user/" + username,
+      "https://mojang.nemesisas.dev/api/get-profile/" + username,
     );
     if (res.status != 200) {
       throw new Error("An error occurred while fetching skin!");
@@ -91,8 +91,7 @@ async function changeTexture(textureUrl) {
 
   let character;
   scene.traverse((obj) => {
-    if (obj.isMesh && obj.name === "Head")
-      character = obj;
+    if (obj.isMesh && obj.name === "Head") character = obj;
   });
 
   const texture = character.material.map;
